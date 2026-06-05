@@ -1,14 +1,78 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="$CONTROLLER_NAME$"
-            prefHeight="400.0" prefWidth="600.0" >
+<BorderPane prefHeight="650.0" prefWidth="1280" stylesheets="@css/layout.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ijse.theropy_system.controller.LayoutController">
 
-</AnchorPane>
+    <top>
+        <HBox spacing="15" styleClass="top-bar">
+
+            <Label styleClass="title" text="HELTH CARE" />
+
+            <Region HBox.hgrow="ALWAYS" />
+
+            <Label fx:id="lblUser" styleClass="user-label" text="Welcome" />
+
+        </HBox>
+    </top>
+
+    <center>
+        <StackPane fx:id="contentArea" styleClass="content-area" />
+    </center>
+   <left>
+      <Pane prefHeight="200.0" prefWidth="220.0" styleClass="sidebar" BorderPane.alignment="CENTER">
+         <children>
+              <VBox prefHeight="431.0" prefWidth="158.0" spacing="10" styleClass="sidebar">
+               <children>
+         
+                     <Label styleClass="menu-title" text="Main" />
+         
+                     <Button fx:id="btnDashboard" onAction="#btnDashboard" styleClass="nav-btn" text="Dashboard">
+                     <font>
+                        <Font size="13.0" />
+                     </font></Button>
+         
+                     <Button fx:id="btnPatients" onAction="#btnPatients" styleClass="nav-btn" text="Patients">
+                     <font>
+                        <Font size="13.0" />
+                     </font></Button>
+         
+                     <Button fx:id="btnTherapist" onAction="#btnTherapist" styleClass="nav-btn" text="Therapist">
+                     <font>
+                        <Font size="13.0" />
+                     </font></Button>
+         
+                     <Button fx:id="btnSession" onAction="#btnSession" styleClass="nav-btn" text="Therapy Session">
+                     <font>
+                        <Font size="13.0" />
+                     </font></Button>
+         
+                     <Button fx:id="btnProgram" onAction="#btnProgram" styleClass="nav-btn" text="Therapy Program">
+                     <font>
+                        <Font size="13.0" />
+                     </font></Button>
+
+                   <Button fx:id="btnPayment" onAction="#btnPayment" styleClass="nav-btn" text="Payment">
+                       <font>
+                           <Font size="13.0" />
+                       </font>
+                   </Button>
+               </children></VBox>
+   
+                  <Button fx:id="btnLogout" alignment="CENTER" contentDisplay="BOTTOM" layoutX="64.0" layoutY="543.0" onAction="#btnLogout" prefHeight="30.0" prefWidth="100.0" styleClass="logout-btn" text="Log out" textAlignment="CENTER">
+               <font>
+                  <Font size="18.0" />
+               </font></Button>
+         </children>
+      </Pane>
+   </left>
+
+</BorderPane>

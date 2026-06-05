@@ -1,58 +1,50 @@
 package ijse.theropy_system.entity;
 
-import java.util.Date;
+import jakarta.persistence.*;
+import lombok.*;
 
-public class Customer {
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
+@Entity
+@Table(name = "patient")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@ToString(of = {"id", "name"})
+public class Patient {
+
+    @Id
+    private String id;
+
+    @Column(nullable = false)
     private String name;
-    private long contactNumber;
-    private Date date;
 
-    public Customer() {
-    }
+    @Column(nullable = false)
+    private String phone;
 
-    public Customer(long contactNumber) {
-        this.contactNumber = contactNumber;
-    }
+    @Column
+    private String address;
 
-    public Customer(String name, long contactNumber, Date date) {
-        this.name = name;
-        this.contactNumber = contactNumber;
-        this.date = date;
-    }
+    @Column(name = "date_of_birth")
+    private LocalDate dateOfBirth;
 
-    public Customer( String name, long contactNumber) {
-        this.name = name;
-        this.contactNumber = contactNumber;
-    }
+    @Column(name = "registration_date", nullable = false)
+    private LocalDate registrationDate;
 
+    @ManyToMany(fetch = FetchType.EAGER)
+    @JoinTable(
+            name = "patient_program",
+            joinColumns = @JoinColumn(name = "patient_id"),
+            inverseJoinColumns = @JoinColumn(name = "program_id")
+    )
+    @Builder.Default
+    private List<TheropyPrograms> programs = new ArrayList<>();
 
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public long getContactNumber() {
-        return contactNumber;
-    }
-
-    public void setContactNumber(long contactNumber) {
-        this.contactNumber = contactNumber;
-    }
-
-    public Date getDate() {
-        return date;
-    }
-
-    public void setDate(Date date) {
-        this.date = date;
-    }
-
-    @Override
-    public String toString() {
-        return "CustomerDTO{" + ", name=" + name + ", contactNumber=" + contactNumber + ", date=" + date + '}';
-    }
+    @OneToMany(mappedBy = "patient", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @Builder.Default
+    private List<TherapySessions> sessions = new ArrayList<>();
 }

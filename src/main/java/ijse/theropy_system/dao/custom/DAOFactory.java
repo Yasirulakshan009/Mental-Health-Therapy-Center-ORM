@@ -1,33 +1,35 @@
-package lk.ijse.nilmini_stitch_studio.dao.custom;
+package ijse.theropy_system.dao.custom;
 
-import lk.ijse.nilmini_stitch_studio.dao.SuperDAO;
-import lk.ijse.nilmini_stitch_studio.dao.custom.impl.*;
+import ijse.theropy_system.dao.SuperDAO;
+import ijse.theropy_system.dao.custom.impl.*;
 
 public class DAOFactory {
     private static DAOFactory instance;
 
-    public static DAOFactory getInstance() {return instance==null?instance=new DAOFactory():instance;}
-
-    public enum DAOType{
-        CUSTOMER,ITEM,ORDER,ORDERITEM,PAYMENT,STOCK,SUPPLIER
+    public static DAOFactory getInstance() {
+        return instance == null ? instance = new DAOFactory() : instance;
     }
 
-    public SuperDAO getDAOFactory(DAOType daoType){
+    public enum DAOType {
+        ADMIN, RECEPTIONIST, PATIENT, THERAPIST, PROGRAM, SESSION, PAYMENT
+    }
+
+    public SuperDAO getDAOFactory(DAOType daoType) {
         switch (daoType) {
-            case CUSTOMER:
-                return new CustomerDAOImpl();
-            case ITEM:
-                return new ItemDAOImpl();
-            case ORDER:
-                return new OrderDAOImpl();
-            case ORDERITEM:
-                return new OrderItemDAOImpl();
+            case ADMIN:
+                return new AdminDAOImpl();
+            case RECEPTIONIST:
+                return new ReceptionistDAOImpl();
+            case PATIENT:
+                return new PatientDAOImpl();
+            case THERAPIST:
+                return new TherapistDAOImpl();
+            case PROGRAM:
+                return new ProgramDAOImpl();
+            case SESSION:
+                return new SessionDAOImpl();
             case PAYMENT:
                 return new PaymentDAOImpl();
-            case STOCK:
-                return new StockDAOImpl();
-            case SUPPLIER:
-                return new SupplierDAOImpl();
             default:
                 return null;
         }

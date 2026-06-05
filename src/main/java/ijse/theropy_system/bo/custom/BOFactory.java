@@ -1,33 +1,37 @@
-package lk.ijse.nilmini_stitch_studio.bo.custom;
+package ijse.theropy_system.bo.custom;
 
-import lk.ijse.nilmini_stitch_studio.bo.SuperBO;
-import lk.ijse.nilmini_stitch_studio.bo.custom.impl.*;
+import ijse.theropy_system.bo.SuperBO;
+import ijse.theropy_system.bo.custom.impl.*;
 
 public class BOFactory {
     private static BOFactory instance;
 
     private BOFactory() {}
-    public static BOFactory getInstance() {return instance==null?instance=new BOFactory():instance;}
 
-    public enum BOTypes{
-        CUSTOMER,ITEM,ORDER,PAYMENT,STOCK,SUPPLIER
+    public static BOFactory getInstance() {
+        return instance == null ? instance = new BOFactory() : instance;
+    }
+
+    public enum BOTypes {
+        LOGIN, PATIENT, THERAPIST, PROGRAM, SESSION, PAYMENT
     }
 
     public SuperBO getBOFactory(BOTypes boTypes) {
         switch (boTypes) {
-            case CUSTOMER:
-                return new CustomerBOImpl();
-            case ITEM:
-                return new ItemBOImpl();
-            case ORDER:
-                return new OrderBOImpl();
+            case LOGIN:
+                return new LoginBOImpl();
+            case PATIENT:
+                return new PatientBOImpl();
+            case THERAPIST:
+                return new TherapistBOImpl();
+            case PROGRAM:
+                return new ProgramBOImpl();
+            case SESSION:
+                return new SessionBOImpl();
             case PAYMENT:
                 return new PaymentBOImpl();
-            case SUPPLIER:
-                return new SupplierBOImpl();
             default:
                 return null;
         }
-
     }
 }

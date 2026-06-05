@@ -1,4 +1,4 @@
-package lk.ijse.nilmini_stitch_studio.dao;
+package ijse.theropy_system.dao;
 
 public interface SuperDAO {
 }

@@ -1,72 +1,53 @@
-package lk.ijse.nilmini_stitch_studio.entity;
+package ijse.theropy_system.entity;
 
-import java.util.Date;
+import jakarta.persistence.*;
+import lombok.*;
 
+import java.math.BigDecimal;
+import java.time.LocalDate;
+
+@Entity
+@Table(name = "payment")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@ToString(of = {"id", "amount", "status"})
 public class Payment {
-    private long cNumber;
-    private String cName;
-    private String fabric;
-    private Date date;
-    private double price;
 
-    public Payment() {
-    }
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int id;
 
-    public Payment(String fabric, Date date, double price) {
-        this.fabric = fabric;
-        this.date = date;
-        this.price = price;
-    }
+    @Column(nullable = false, precision = 10, scale = 2)
+    private BigDecimal amount;
 
-    public Payment(String cName, String fabric, Date date, double price) {
-        this.cName = cName;
-        this.fabric = fabric;
-        this.date = date;
-        this.price = price;
-    }
+    @Column(nullable = false)
+    private LocalDate date;
 
-    public long getcNumber() {
-        return cNumber;
-    }
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    private PaymentStatus status;
 
-    public void setcNumber(long cNumber) {
-        this.cNumber = cNumber;
-    }
+    @Column(name = "payment_method", nullable = false)
+    private String paymentMethod;
 
-    public String getCName() {
-        return cName;
-    }
+    @Column(name = "invoice_number", unique = true, length = 20)
+    private String invoiceNumber;
 
-    public void setCName(String cName) {
-        this.cName = cName;
-    }
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "patient_id", nullable = false)
+    private Patient patient;
 
-    public String getFabric() {
-        return fabric;
-    }
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "program_id", nullable = false)
+    private TheropyPrograms program;
 
-    public void setFabric(String fabric) {
-        this.fabric = fabric;
-    }
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "session_id")
+    private TherapySessions session;
 
-    public Date getDate() {
-        return date;
+    public enum PaymentStatus {
+        PENDING, COMPLETED, FAILED
     }
-
-    public void setDate(Date date) {
-        this.date = date;
-    }
-
-    public double getPrice() {
-        return price;
-    }
-
-    public void setPrice(double price) {
-        this.price = price;
-    }
-    
-    
-    
-    
-    
 }

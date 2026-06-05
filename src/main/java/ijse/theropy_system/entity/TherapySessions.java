@@ -1,45 +1,52 @@
 package ijse.theropy_system.entity;
 
-public class TherapySession {
+import jakarta.persistence.*;
+import lombok.*;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
 
-    int itemId;
-    int qty;
-    double itemPrice;
+@Entity
+@Table(name = "therapy_session")
+@Getter
+@Setter
+@NoArgsConstructor
+@ToString(of = {"id", "date", "time", "status"})
+public class TherapySessions {
 
-    public TherapySession() {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int id;
+
+    @Column(nullable = false)
+    private LocalDate date;
+
+    @Column(nullable = false)
+    private LocalTime time;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    private SessionStatus status;
+
+    @Column
+    private String notes;
+
+    @Column(name = "room")
+    private String room;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "therapist_id", nullable = false)
+    private Therapist therapist;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "patient_id", nullable = false)
+    private Patient patient;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "program_id", nullable = false)
+    private TheropyPrograms program;
+
+    public enum SessionStatus {
+        SCHEDULED, COMPLETED, CANCELLED
     }
-
-
-    public TherapySession(int itemId, int qty, double itemPrice) {
-        this.itemId = itemId;
-        this.qty = qty;
-        this.itemPrice = itemPrice;
-    }
-
-
-    public int getItemId() {
-        return itemId;
-    }
-
-    public void setItemId(int itemId) {
-        this.itemId = itemId;
-    }
-
-    public int getQty() {
-        return qty;
-    }
-
-    public void setQty(int qty) {
-        this.qty = qty;
-    }
-
-    public double getItemPrice() {
-        return itemPrice;
-    }
-
-    public void setItemPrice(double itemPrice) {
-        this.itemPrice = itemPrice;
-    }
-
 }

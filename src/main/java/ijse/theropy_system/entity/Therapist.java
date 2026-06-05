@@ -1,63 +1,51 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package ijse.theropy_system.entity;
 
-import java.util.Date;
+import jakarta.persistence.*;
+import lombok.*;
 
-public class Supplier {
-    private int id;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity
+@Table(name = "therapist")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@ToString(of = {"id", "name", "specialization"})
+public class Therapist {
+
+    @Id
+    private String id;
+
+    @Column(nullable = false)
     private String name;
-    private String catogory;
-    private double price;
-    private long sNumber;
-    private Date date;
 
-    public Supplier() {}
+    @Column(nullable = false)
+    private String specialization;
 
-    public Supplier(String name, String catogory, double price, long sNumber, Date date) {
-        this.name = name;
-        this.catogory = catogory;
-        this.price = price;
-        this.sNumber = sNumber;
-        this.date = date;
-    }
+    @Column(nullable = false)
+    private String phone;
 
-    public Supplier(String name, String catogory, double price, long sNumber) {
-        this.name = name;
-        this.catogory = catogory;
-        this.price = price;
-        this.sNumber = sNumber;
-    }
+    @Column(name = "hire_date", nullable = false)
+    private LocalDate hireDate;
 
-    public int getId() { return id; }
-    public void setId(int id) { this.id = id; }
+    @Column(nullable = false, length = 20)
+    @Builder.Default
+    private String availability = "Available";
 
-    public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
+    @ManyToMany(fetch = FetchType.EAGER)
+    @JoinTable(
+            name = "therapist_program",
+            joinColumns = @JoinColumn(name = "therapist_id"),
+            inverseJoinColumns = @JoinColumn(name = "program_id")
+    )
+    @Builder.Default
+    private List<TheropyPrograms> programs = new ArrayList<>();
 
-    public String getCatogory() { return catogory; }
-    public void setCatogory(String catogory) { this.catogory = catogory; }
-
-    public double getPrice() { return price; }
-    public void setPrice(double price) { this.price = price; }
-
-    public long getSNumber() { return sNumber; }
-    public void setSNumber(long sNumber) { this.sNumber = sNumber; }
-
-    public Date getDate() { return date; }
-    public void setDate(Date date) { this.date = date; }
-
-    @Override
-    public String toString() {
-        return "SupplierDTO{" +
-                "id=" + id +
-                ", name='" + name + '\'' +
-                ", catogory='" + catogory + '\'' +
-                ", price=" + price +
-                ", sNumber=" + sNumber +
-                ", date=" + date +
-                '}';
-    }
+    @OneToMany(mappedBy = "therapist", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @Builder.Default
+    private List<TherapySessions> sessions = new ArrayList<>();
 }

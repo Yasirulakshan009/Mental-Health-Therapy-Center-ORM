@@ -1,4 +1,4 @@
-package lk.ijse.nilmini_stitch_studio.bo;
+package ijse.theropy_system.bo;
 
 public interface SuperBO {
 }

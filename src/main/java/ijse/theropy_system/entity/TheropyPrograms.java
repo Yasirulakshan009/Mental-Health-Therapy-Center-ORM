@@ -1,66 +1,46 @@
 package ijse.theropy_system.entity;
 
-import java.util.Date;
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 
-public class Order {
+@Entity
+@Table(name = "therapy_program")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@ToString(of = {"id", "name", "fee"})
+public class TheropyPrograms {
 
-        private int id;
-        private int customerId;
-        private Date date;
-        private List<OrderItem> orderItemList;
+    @Id
+    private String id;
 
-        public Order() {
-        }
+    @Column(nullable = false)
+    private String name;
 
-        public Order(int customerId, Date date, List<OrderItem> orderItemList) {
-            this.customerId = customerId;
-            this.date = date;
-            this.orderItemList = orderItemList;
-        }
+    @Column
+    private String description;
 
-        public Order(int id, int customerId, Date date, List<OrderItem> orderItemList) {
-            this.id = id;
-            this.customerId = customerId;
-            this.date = date;
-            this.orderItemList = orderItemList;
-        }
+    @Column(name = "duration_weeks")
+    private int durationWeeks;
 
-        public int getId() {
-            return id;
-        }
+    @Column(nullable = false, precision = 10, scale = 2)
+    private BigDecimal fee;
 
-        public void setId(int id) {
-            this.id = id;
-        }
+    @ManyToMany(mappedBy = "programs", fetch = FetchType.LAZY)
+    @Builder.Default
+    private List<Therapist> therapists = new ArrayList<>();
 
-        public int getCustomerId() {
-            return customerId;
-        }
+    @ManyToMany(mappedBy = "programs", fetch = FetchType.LAZY)
+    @Builder.Default
+    private List<Patient> patients = new ArrayList<>();
 
-        public void setCustomerId(int customerId) {
-            this.customerId = customerId;
-        }
-
-        public Date getDate() {
-            return date;
-        }
-
-        public void setDate(Date date) {
-            this.date = date;
-        }
-
-        public List<OrderItem> getOrderItemList() {
-            return orderItemList;
-        }
-
-        public void setOrderItemList(List<OrderItem> orderItemList) {
-            this.orderItemList = orderItemList;
-        }
-
-
-
-
-
-
+    @OneToMany(mappedBy = "program", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @Builder.Default
+    private List<TherapySessions> sessions = new ArrayList<>();
 }

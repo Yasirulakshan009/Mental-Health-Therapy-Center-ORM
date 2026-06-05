@@ -1,9 +1,10 @@
-package lk.ijse.nilmini_stitch_studio.bo.custom;
+package ijse.theropy_system.bo.custom;
 
-import lk.ijse.nilmini_stitch_studio.bo.SuperBO;
-
-import java.sql.SQLException;
+import ijse.theropy_system.bo.SuperBO;
+import ijse.theropy_system.dto.LoginDTO;
 
 public interface LoginBO extends SuperBO {
-    boolean checkCredentials(String username, String password) throws SQLException;
+    LoginDTO authenticate(String username, String password, String role) throws Exception;
+    boolean registerAdmin(String username, String password) throws Exception;
+    boolean registerReceptionist(String name, String password) throws Exception;
 }

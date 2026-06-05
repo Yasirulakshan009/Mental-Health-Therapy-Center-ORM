@@ -1,14 +1,73 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="$CONTROLLER_NAME$"
-            prefHeight="400.0" prefWidth="600.0" >
+<AnchorPane prefHeight="600" prefWidth="1000.0" stylesheets="@css/therapist.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ijse.theropy_system.controller.TherapistController">
+
+    <children>
+
+        <!-- Title -->
+        <Label layoutX="20" layoutY="15" styleClass="page-title" text="Therapist Management" />
+
+        <!-- Table Section -->
+        <TableView fx:id="tblTherapists" layoutX="22" layoutY="291.0" prefHeight="281.0" prefWidth="953.0" styleClass="table-view">
+
+            <columns>
+
+                <TableColumn prefWidth="90" text="ID" />
+
+                <TableColumn prefWidth="170" text="Name" />
+
+                <TableColumn prefWidth="150" text="Specialization" />
+
+                <TableColumn prefWidth="170" text="Assigned Program" />
+
+                <TableColumn prefWidth="120" text="Availability" />
+
+                <TableColumn prefWidth="150" text="Schedule Date" />
+
+            </columns>
+         <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+         </columnResizePolicy>
+
+        </TableView>
+      <Pane layoutX="28.0" layoutY="51.0" prefHeight="215.0" prefWidth="945.0" styleClass="form-card">
+         <children>
+      
+                 <ComboBox fx:id="cmbProgram" layoutX="277.0" layoutY="25.0" prefHeight="33.0" prefWidth="263.0" promptText="Assign Therapy Program" styleClass="input-field" />
+      
+                 <TextField fx:id="txtTherapistName" layoutX="26.0" layoutY="79.0" prefHeight="40.0" prefWidth="199.0" promptText="Therapist Name" styleClass="input-field" />
+      
+               <!-- Buttons -->
+               <HBox layoutX="26.0" layoutY="162.0" spacing="10">
+         
+                      <Button fx:id="btnSave" prefWidth="82.0" styleClass="btn-save" text="Save" />
+      
+                   <Button fx:id="btnUpdate" styleClass="btn-update" text="Update" />
+      
+                   <Button fx:id="btnDelete" styleClass="btn-delete" text="Delete" />
+               <Button fx:id="btnClear" layoutX="178.0" layoutY="10.0" prefHeight="31.0" prefWidth="78.0" styleClass="btn-clear" text="Clear" />
+      
+               </HBox>
+      
+                 <DatePicker fx:id="dpSchedule" layoutX="607.0" layoutY="25.0" prefHeight="48.0" prefWidth="289.0" promptText="Schedule Date" styleClass="input-field" />
+      
+                 <TextField fx:id="txtSpecialization" layoutX="273.0" layoutY="79.0" prefHeight="40.0" prefWidth="263.0" promptText="Specialization" styleClass="input-field" />
+      
+                 <TextField fx:id="txtTherapistId" layoutX="26.0" layoutY="21.0" prefHeight="40.0" prefWidth="199.0" promptText="Therapist ID" styleClass="input-field" />
+         </children>
+      </Pane>
+
+    </children>
 
 </AnchorPane>

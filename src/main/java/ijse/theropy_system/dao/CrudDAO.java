@@ -1,28 +1,11 @@
-package lk.ijse.nilmini_stitch_studio.dao;
+package ijse.theropy_system.dao;
 
-import lk.ijse.nilmini_stitch_studio.entity.OrderItem;
-import net.sf.jasperreports.engine.*;
-
-import java.sql.*;
 import java.util.List;
 
-public interface CrudDAO<T> extends SuperDAO {
-
-    public boolean save(T customer) throws SQLException ;
-
-    public boolean saveOrderItems(List<OrderItem> orderItemList, int orderId) throws SQLException;
-
-    public T search(String id) throws SQLException ;
-
-    public boolean update(T customer) throws SQLException ;
-
-    public boolean delete(String customer) throws SQLException ;
-
-    public List<T> getAll() throws SQLException ;
-
-
-    public void print() throws SQLException, JRException ;
-
-
-
+public interface CrudDAO<T, ID> extends SuperDAO {
+    boolean save(T entity) throws Exception;
+    boolean update(T entity) throws Exception;
+    boolean delete(ID id) throws Exception;
+    T findById(ID id) throws Exception;
+    List<T> findAll() throws Exception;
 }
